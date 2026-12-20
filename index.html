@@ -142,6 +142,23 @@
   .project-card p{font-size:14px; color:var(--ink-soft);}
   .project-card .tags{display:flex; gap:6px; flex-wrap:wrap;}
   .project-card .tags span{font-family:'JetBrains Mono', monospace; font-size:11px; background:var(--panel); padding:3px 8px; border-radius:5px; color:var(--ink-soft);}
+  .project-card .tags{margin-top:auto;}
+  .project-top{display:flex; justify-content:space-between; align-items:center; gap:10px;}
+  .project-cat{font-family:'JetBrains Mono', monospace; font-size:11.5px; color:var(--ink-soft);}
+  .status{font-family:'JetBrains Mono', monospace; font-size:10.5px; font-weight:700; letter-spacing:0.04em; padding:4px 9px; border-radius:20px; white-space:nowrap;}
+  .status.live{background:rgba(51,193,133,0.14); color:var(--green);}
+  .status.progress{background:var(--gold-soft); color:var(--gold);}
+  .status.done{background:var(--panel); color:#8DB4F0;}
+  .project-card ul.points{list-style:none; display:flex; flex-direction:column; gap:5px; font-size:13px; color:var(--ink-soft);}
+  .project-card ul.points li::before{content:"› "; color:var(--gold); font-weight:700;}
+  .project-link{font-family:'JetBrains Mono', monospace; font-size:12.5px; font-weight:600; color:var(--gold); text-decoration:none;}
+  .project-link:hover{text-decoration:underline;}
+  .filters{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px;}
+  .filters button{font-family:'JetBrains Mono', monospace; font-size:12.5px; font-weight:600; background:var(--card); color:var(--ink-soft); border:1px solid var(--line); padding:8px 14px; border-radius:20px; cursor:pointer;}
+  .filters button[aria-pressed="true"]{background:var(--gold); color:#1B2C46; border-color:var(--gold);}
+  .stats{display:flex; gap:28px; flex-wrap:wrap; margin-top:36px;}
+  .stats div{font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--ink-soft);}
+  .stats b{display:block; font-family:'Inter',sans-serif; font-size:26px; color:var(--ink);}
 
   /* ---------- PACKAGES ---------- */
   .pkg-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:20px;}
@@ -193,6 +210,11 @@
         <a class="btn-primary" href="#contact">Start a project</a>
         <a class="btn-secondary" href="#projects">See my work</a>
       </div>
+      <div class="stats">
+        <div><b id="statTotal">14</b>projects built</div>
+        <div><b id="statLive">3</b>live online</div>
+        <div><b id="statProgress">5</b>in progress</div>
+      </div>
     </div>
 
     <div class="sheet" id="sheet">
@@ -207,8 +229,8 @@
   <div class="wrap about-grid">
     <div>
       <span class="section-tag">// about</span>
-      <h2 style="margin-bottom:20px; color:var(--navy); font-size:28px; font-weight:800;">Hi, I'm Tayyab.</h2>
-      <p>I'm a Computer Science student with a practical focus on Python, data cleaning, and automation. I like taking something messy — a disorganized spreadsheet, a repetitive manual task, a rough dataset — and turning it into something clean and usable.</p>
+      <h2 style="margin-bottom:20px; color:var(--ink); font-size:28px; font-weight:800;">Hi, I'm Tayyab.</h2>
+      <p>I'm a Computer Science student who builds with Python: data cleaning, automation, web apps, and AI tools such as RAG chatbots and local LLM assistants. I like taking something messy — a disorganized spreadsheet, a repetitive manual task, a rough dataset — and turning it into something clean and usable.</p>
       <p>I'm early in my freelance journey, which means I bring full attention and fast turnaround to every project — you're not competing for attention with a hundred other clients.</p>
     </div>
     <div class="badges">
@@ -247,6 +269,22 @@
         <div class="level mono">Beginner</div>
         <div class="cells-row"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
       </div>
+      <div class="skill-card">
+        <div class="name">AI & LLM apps (RAG, Ollama, Gemini)</div>
+        <div class="level mono">Used in 6 projects</div>
+      </div>
+      <div class="skill-card">
+        <div class="name">Flask / FastAPI</div>
+        <div class="level mono">Used in 3 projects</div>
+      </div>
+      <div class="skill-card">
+        <div class="name">JavaScript web tools</div>
+        <div class="level mono">Used in 4 projects</div>
+      </div>
+      <div class="skill-card">
+        <div class="name">Automation (n8n, scripting)</div>
+        <div class="level mono">Used in 4 projects</div>
+      </div>
     </div>
   </div>
 </section>
@@ -255,42 +293,15 @@
   <div class="wrap">
     <div class="section-head">
       <span class="section-tag">// projects</span>
-      <h2>Recent work</h2>
+      <h2>Projects I've built</h2>
     </div>
-    <div class="projects-grid">
-
-      <div class="project-card">
-        <label class="project-thumb" data-slot="1">
-          <span><span class="upload-icon">⤴</span>Click to upload screenshot</span>
-          <input type="file" accept="image/*" onchange="handleUpload(event, 1)">
-        </label>
-        <h3 contenteditable="true" data-slot-text="title-1">Project title goes here</h3>
-        <p contenteditable="true" data-slot-text="desc-1">One or two sentences: what the task was, what tool you used, and the result (e.g. "cleaned a 2,000-row sales sheet and formatted it for reporting").</p>
-        <div class="tags"><span>Python</span><span>Data Cleaning</span></div>
-      </div>
-
-      <div class="project-card">
-        <label class="project-thumb" data-slot="2">
-          <span><span class="upload-icon">⤴</span>Click to upload screenshot</span>
-          <input type="file" accept="image/*" onchange="handleUpload(event, 2)">
-        </label>
-        <h3 contenteditable="true" data-slot-text="title-2">Project title goes here</h3>
-        <p contenteditable="true" data-slot-text="desc-2">Describe the before/after — clients respond well to a "messy input → clean output" story.</p>
-        <div class="tags"><span>Automation</span><span>Excel</span></div>
-      </div>
-
-      <div class="project-card">
-        <label class="project-thumb" data-slot="3">
-          <span><span class="upload-icon">⤴</span>Click to upload screenshot</span>
-          <input type="file" accept="image/*" onchange="handleUpload(event, 3)">
-        </label>
-        <h3 contenteditable="true" data-slot-text="title-3">Project title goes here</h3>
-        <p contenteditable="true" data-slot-text="desc-3">Even a university assignment or practice project works well here.</p>
-        <div class="tags"><span>Web Scraping</span></div>
-      </div>
-
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="live" aria-pressed="false">Live</button>
+      <button type="button" data-filter="progress" aria-pressed="false">In progress</button>
+      <button type="button" data-filter="done" aria-pressed="false">Completed</button>
     </div>
-    <p class="mono" style="font-size:12px; color:var(--ink-soft); margin-top:18px;">Tip: click any image box to upload a screenshot. Click directly on a title or description to edit the text. Changes save automatically in this browser.</p>
+    <div class="projects-grid" id="projectsGrid"></div>
   </div>
 </section>
 
@@ -343,7 +354,7 @@
   </div>
 </section>
 
-<footer>tayyab.dev — built with care, one clean row at a time</footer>
+<footer>tayyab.dev — built with care, one clean row at a time · <a href="https://github.com/CoolTayyab" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/tayyab-abid-393a15417/" target="_blank" rel="noopener">LinkedIn</a></footer>
 
 <script>
   /* ---------- Hero spreadsheet animation ---------- */
@@ -394,46 +405,120 @@
   }
   window.addEventListener('load', () => setTimeout(cleanUp, 500));
 
-  /* ---------- Project screenshot upload (saved locally in this browser) ---------- */
-  function handleUpload(event, slot){
-    const file = event.target.files[0];
-    if(!file) return;
-    const reader = new FileReader();
-    reader.onload = function(e){
-      setThumb(slot, e.target.result);
-      try{ localStorage.setItem('portfolio_thumb_' + slot, e.target.result); }catch(err){}
-    };
-    reader.readAsDataURL(file);
-  }
-  function setThumb(slot, dataUrl){
-    const label = document.querySelector('.project-thumb[data-slot="' + slot + '"]');
-    if(!label) return;
-    let img = label.querySelector('img');
-    if(!img){
-      img = document.createElement('img');
-      label.insertBefore(img, label.firstChild);
+  /* ---------- Projects ---------- */
+  const STATUS_LABEL = {live:'● LIVE', progress:'IN PROGRESS', done:'COMPLETED'};
+  const projects = [
+    {
+      title:'EVATECH AI Customer Support Platform', cat:'AI SaaS · Full stack', status:'progress',
+      desc:'A multi-tenant platform where a business uploads its own documents and gets a support chatbot that answers only from them, and says so when it cannot find the answer.',
+      points:['Document upload (PDF/DOCX/TXT), chunking and local embeddings','Grounded answers with a safe fallback, via a local LLM (Ollama)','Embeddable website chat widget, owner dashboard in React','Per-business data isolation, 210 automated tests'],
+      tags:['Python','FastAPI','PostgreSQL','React','RAG','Ollama']
+    },
+    {
+      title:'QuickLance: Free Tools for Freelancers', cat:'Web app · Blog', status:'live', url:'https://quicklancestudio.pythonanywhere.com',
+      desc:'A free invoice generator and Fiverr/Upwork proposal writer for freelancers, with a 17-article blog on pricing, invoicing and getting paid.',
+      points:['PDF invoice generator and proposal writer','SEO: sitemap, meta tags, Search Console set up','17 guides for beginner freelancers'],
+      tags:['Python','Flask','HTML/CSS','SEO']
+    },
+    {
+      title:'Remove BG From Image Free', cat:'Web tool', status:'live', url:'https://removebgfromimagefree.blogspot.com',
+      desc:'An online background remover that runs an AI segmentation model in the browser, so images are processed on the user’s device.',
+      points:['AI model (U2-Net) running client-side','Custom Blogger theme and tool page'],
+      tags:['JavaScript','ONNX','AI','Blogger']
+    },
+    {
+      title:'Image Compressor Hub Pro', cat:'Web tools', status:'live', url:'https://imagecompressorhubspro.blogspot.com',
+      desc:'A set of free online image tools (compress, resize and more) on a custom dark Blogger theme, with how-to articles for search traffic.',
+      points:['Browser-based tools, no upload to a server','Custom theme, service worker, SEO articles'],
+      tags:['JavaScript','HTML/CSS','Blogger','SEO']
+    },
+    {
+      title:'ToolHub: Free Online Tools for Pakistan', cat:'Website', status:'done',
+      desc:'A static website with 12 free browser tools for Pakistani users.',
+      points:['Salary tax, Zakat, gold and electricity bill calculators','Passport photo maker, image resizer (50 KB)','Roman Urdu to Urdu, Urdu OCR, invoice generator, word counter'],
+      tags:['HTML','CSS','JavaScript']
+    },
+    {
+      title:'EVATECH SEO Agent', cat:'Automation · CLI', status:'progress',
+      desc:'A command-line SEO assistant that audits a website, finds opportunities in Google Search Console data and builds a content calendar.',
+      points:['Polite crawler: obeys robots.txt, reports on-page issues','Finds queries close to page 1 from a GSC export','Traffic scenarios and dated publishing calendar'],
+      tags:['Python','SEO','Web crawling']
+    },
+    {
+      title:'Shutterstock Upload Automation', cat:'Automation pipeline', status:'progress',
+      desc:'A pipeline that prepares stock images for upload: checks and converts files, writes titles and keywords with AI, and keeps a daily queue.',
+      points:['Validation, format conversion and duplicate check','AI-written metadata and CSV export','Scheduled with n8n, SQLite queue and logs'],
+      tags:['Python','n8n','AI','SQLite']
+    },
+    {
+      title:'JARVIS: Local AI Computer Agent', cat:'AI desktop app', status:'progress',
+      desc:'A private AI assistant that runs on your own PC and carries out tasks from text or voice commands, instead of just explaining them.',
+      points:['Local LLM through Ollama, no cloud needed','Voice input/output and "Hey Jarvis" wake word','File operations and app control with safety confirmations'],
+      tags:['Python','Ollama','Speech','Desktop UI']
+    },
+    {
+      title:'Forex Trading Bot & Backtester', cat:'Python · Finance', status:'progress',
+      desc:'An EMA crossover strategy with ATR stops, a backtest engine with spread and commission, and a bot for MetaTrader 5 demo accounts.',
+      points:['Backtest engine with train/test split and reports','MT5 data export and demo-only bot with dry-run','Same strategy as a TradingView Pine Script'],
+      tags:['Python','pandas','MT5','Pine Script']
+    },
+    {
+      title:'NEXA AI Assistant', cat:'AI desktop assistant', status:'done',
+      desc:'A voice-driven desktop assistant built on Google Gemini and LiveKit, with web search, weather, memory and PC automation tools.',
+      points:['Voice conversation and a GUI','Screenshots, window and keyboard/mouse control','Image generation and image-to-PDF tools'],
+      tags:['Python','Gemini','LiveKit','Automation']
+    },
+    {
+      title:'TubeTalks: YouTube RAG Chatbot', cat:'AI · RAG', status:'done', code:'https://github.com/CoolTayyab/Youtube_RAG_Chatbot-main',
+      desc:'Paste a YouTube link and ask questions about the video. The app pulls the transcript, indexes it and answers from it.',
+      points:['Transcript retrieval and vector search','Answers generated with Gemini','Simple Streamlit interface'],
+      tags:['Python','LangChain','Gemini','Streamlit']
+    },
+    {
+      title:'Local AI Chatbot', cat:'AI', status:'done', code:'https://github.com/CoolTayyab/Local-ai-chatbot',
+      desc:'A chatbot that runs fully offline on a normal CPU, using the Qwen2.5 1.5B model from Hugging Face.',
+      points:['Chat history and clear-chat button','Runs on CPU, no API key'],
+      tags:['Python','Hugging Face','LangChain','Streamlit']
+    },
+    {
+      title:'YouTube Video Downloader', cat:'Web app · Extension', status:'done', code:'https://github.com/CoolTayyab/vedio-downloader',
+      desc:'A Flask web app and companion browser extension for downloading videos by URL.',
+      points:['Clean responsive web interface','Browser extension popup','Dockerfile for deployment'],
+      tags:['Python','Flask','JavaScript','Docker']
+    },
+    {
+      title:'AI Search Algorithms (BFS, DFS, UCS)', cat:'University · AI course', status:'done',
+      desc:'Maze-solving implementations of classic search algorithms, plus image recognition and other AI course assignments.',
+      points:['BFS, DFS and Uniform Cost Search on a maze','Jupyter notebooks for ML assignments'],
+      tags:['Python','Jupyter','Algorithms']
     }
-    img.src = dataUrl;
-  }
-  // restore saved images + text on load
-  window.addEventListener('DOMContentLoaded', () => {
-    [1,2,3].forEach(slot => {
-      try{
-        const saved = localStorage.getItem('portfolio_thumb_' + slot);
-        if(saved) setThumb(slot, saved);
-      }catch(err){}
-    });
-    document.querySelectorAll('[data-slot-text]').forEach(el => {
-      const key = 'portfolio_text_' + el.getAttribute('data-slot-text');
-      try{
-        const saved = localStorage.getItem(key);
-        if(saved) el.textContent = saved;
-      }catch(err){}
-      el.addEventListener('blur', () => {
-        try{ localStorage.setItem(key, el.textContent); }catch(err){}
-      });
+  ];
+  const grid = document.getElementById('projectsGrid');
+  function esc(t){ const d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
+  grid.innerHTML = projects.map(p => `
+    <article class="project-card" data-status="${p.status}">
+      <div class="project-top">
+        <span class="project-cat">${esc(p.cat)}</span>
+        <span class="status ${p.status}">${STATUS_LABEL[p.status]}</span>
+      </div>
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.desc)}</p>
+      <ul class="points">${p.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      ${p.url ? `<a class="project-link" href="${p.url}" target="_blank" rel="noopener">Visit live site →</a>` : ''}
+      ${p.code ? `<a class="project-link" href="${p.code}" target="_blank" rel="noopener">View code on GitHub →</a>` : ''}
+      <div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
+    </article>`).join('');
+  document.querySelectorAll('.filters button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      document.querySelectorAll('.filters button').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      grid.querySelectorAll('.project-card').forEach(c => { c.hidden = !(f === 'all' || c.dataset.status === f); });
     });
   });
+  const count = s => projects.filter(p => p.status === s).length;
+  document.getElementById('statTotal').textContent = projects.length;
+  document.getElementById('statLive').textContent = count('live');
+  document.getElementById('statProgress').textContent = count('progress');
 </script>
 
 </body>
